@@ -1,23 +1,20 @@
-import as
-import requests
 import streamlit as st
+import requests
+import os
 from dotenv import load_dotenv
 
 load_dotenv()
 
-
-# API address
-API_URL =  os.getenv("API_URL")
+# API address - works both locally and on Streamlit Cloud
+try:
+    API_URL = st.secrets["API_URL"]
+except:
+    API_URL = os.getenv("API_URL")
 
 if not API_URL:
-    raise ValueError("API_URL is missing. Check your .env file.")
+    raise ValueError("API_URL is missing. Check your .env file or Streamlit secrets.")
 
 PREDICT_URL =  f"{API_URL.rstrip("/")}/predict"
-
-
-
-
-
 
 # page configuration
 st.set_page_config(
